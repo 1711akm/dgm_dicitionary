@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#002147" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DGM Dictionary" />
+  <title>DGM German–Myanmar Dictionary</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,700&family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Oxford Header -->
+  <header class="oxford-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-crest">DGM</div>
+        <div class="brand-titles">
+          <h1>DGM German–Myanmar Dictionary</h1>
+          <p class="subtitle">Academic Lexicon &bull; B2 Edition</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="randomBtn" class="icon-btn" title="ကျပန်းစာလုံး (Random Entry)" aria-label="Random Word">🎲</button>
+        <button id="themeBtn" class="icon-btn" title="အလင်း/အမှောင် ပြောင်းရန်" aria-label="Toggle Theme">🌙</button>
+        <button id="settingsBtn" class="icon-btn" title="Google Sheets ချိတ်ဆက်ရန်" aria-label="Settings">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search & Filter Controls -->
+  <section class="controls-panel">
+    <div class="container">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="ဂျာမန်၊ အင်္ဂလိပ်၊ မြန်မာ ရှာဖွေပါ (ဥပမာ- Käse သို့မဟုတ် Kaese)..."
+          autocomplete="off"
+        />
+        <button id="clearSearchBtn" class="clear-btn hidden" aria-label="Clear search">✕</button>
+      </div>
+
+      <!-- Article & View Toggles -->
+      <div class="filter-bar">
+        <button id="toggleAllBtn" class="pill-btn primary-pill">📖 Show All</button>
+        <button class="pill-btn article-pill der" data-article="der">der</button>
+        <button class="pill-btn article-pill die" data-article="die">die</button>
+        <button class="pill-btn article-pill das" data-article="das">das</button>
+        <button class="pill-btn article-pill other" data-article="-">Verbs / Others</button>
+      </div>
+
+      <!-- Category Dropdowns -->
+      <div class="category-bar">
+        <select id="mainCatSelect" aria-label="Main Category">
+          <option value="">All Main Categories (အုပ်စုကြီးအားလုံး)</option>
+        </select>
+        <select id="subCatSelect" aria-label="Sub Category">
+          <option value="">All Sub-Categories (ခေါင်းစဉ်ငယ်အားလုံး)</option>
+        </select>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="status-bar">
+        <span id="entryCount">0 entries</span>
+        <span id="syncStatus" class="sync-badge">Offline Ready</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Dictionary Content -->
+  <main class="container main-content">
+    <!-- Empty / Welcome State -->
+    <div id="welcomeState" class="welcome-card">
+      <div class="oxford-rule"></div>
+      <h2>Willkommen im DGM Wörterbuch</h2>
+      <p>အပေါ်ရှိ <strong>Search</strong> အကွက်တွင် စာလုံးရိုက်ရှာပါ (သို့မဟုတ်) <strong>📖 Show All</strong>၊ Article ခလုတ်များနှင့် Category များကို ရွေးချယ်၍ စာလုံးများကို ကြည့်ရှုနိုင်ပါသည်။</p>
+      <div class="legend">
+        <span class="badge der">der (Masculine)</span>
+        <span class="badge die">die (Feminine / Pl.)</span>
+        <span class="badge das">das (Neuter)</span>
+        <span class="badge other">- (Verb / Adj / Phrase)</span>
+      </div>
+    </div>
+
+    <!-- Dictionary Entries List -->
+    <div id="dictionaryList" class="dictionary-list"></div>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-backdrop" id="closeModalBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>⚙️ Google Sheets Database Sync</h3>
+        <button id="closeSettingsBtn" class="close-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="helper-text">
+          Google Sheets မှ <strong>File &gt; Share &gt; Publish to web &gt; German_Vocabulary &gt; CSV</strong> Link ကို အောက်တွင် ထည့်သွင်းပါ။
+        </p>
+        <label for="csvUrlInput">Published CSV URL:</label>
+        <input
+          type="url"
+          id="csvUrlInput"
+          placeholder="https://docs.google.com/spreadsheets/d/e/2PACX-1vTKCH9h14en3WW4qAy25koQZtUBavrRa3fWlRVv8EmwHTYrP4oY3U98VH0Q3Wtu0lHoaF8B1n6itQR_/pub?gid=120637033&single=true&output=csv"
+        />
+        <div class="modal-actions">
+          <button id="saveSyncBtn" class="btn-oxford">Save &amp; Sync Now</button>
+          <button id="resetSampleBtn" class="btn-outline">Load Sample Data</button>
+        </div>
+        <p id="modalFeedback" class="feedback-msg"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer & Personal Watermark -->
+  <footer class="oxford-footer">
+    <div class="container">
+      <div class="watermark-rule"></div>
+      <p class="footer-title">DGM German–Myanmar Dictionary &bull; B2 Academic Lexicon</p>
+      <p class="watermark-credit">
+        Created &amp; Developed by <span class="author-name">အောင်ခန့်မင်း</span> &copy; 2026
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
