@@ -1,75 +1,9 @@
 const STORAGE_KEY_DATA = 'dgm_vocab_data_v1';
-const STORAGE_KEY_URL = 'dgm_csv_url_v1';
+const STORAGE_KEY_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTKCH9h14en3WW4qAy25koQZtUBavrRa3fWlRVv8EmwHTYrP4oY3U98VH0Q3Wtu0lHoaF8B1n6itQR_/pub?gid=120637033&single=true&output=csv';
 const STORAGE_KEY_THEME = 'dgm_theme_v1';
 
 // Sample Data (Google Sheets Link မထည့်ရသေးခင် စမ်းသပ်ရန်)
-const SAMPLE_DATA = [
-  {
-    no: '1',
-    mainCategory: 'Greetings & Social Interaction',
-    subCategory: 'Basic Greetings & Polite Expressions',
-    wordType: 'Phrase / Expression',
-    article: '-',
-    german: 'Hallo',
-    english: 'Hello',
-    myanmar: 'မင်္ဂလာပါ',
-    notes: 'နှုတ်ဆက်စကား',
-    section: '1',
-    unit: '1'
-  },
-  {
-    no: '18',
-    mainCategory: 'Food, Dining & Health',
-    subCategory: 'Drinks & Beverages',
-    wordType: 'Noun',
-    article: 'der',
-    german: 'Kaffee',
-    english: 'Coffee',
-    myanmar: 'ကော်ဖီ',
-    notes: 'ကျားလိင် (Masculine)',
-    section: '1',
-    unit: '1'
-  },
-  {
-    no: '22',
-    mainCategory: 'Food, Dining & Health',
-    subCategory: 'Food & Ingredients',
-    wordType: 'Noun',
-    article: 'der',
-    german: 'Käse',
-    english: 'Cheese',
-    myanmar: 'ချိစ်',
-    notes: 'Kaese ဟုလည်း ရေးနိုင်သည် (ကျားလိင်)',
-    section: '4',
-    unit: '1'
-  },
-  {
-    no: '23',
-    mainCategory: 'Food, Dining & Health',
-    subCategory: 'Drinks & Beverages',
-    wordType: 'Noun',
-    article: 'die',
-    german: 'Milch',
-    english: 'Milk',
-    myanmar: 'နွားနို့',
-    notes: 'မိန်းမလိင် (Feminine)',
-    section: '1',
-    unit: '1'
-  },
-  {
-    no: '27',
-    mainCategory: 'Food, Dining & Health',
-    subCategory: 'Drinks & Beverages',
-    wordType: 'Noun',
-    article: 'das',
-    german: 'Wasser',
-    english: 'Water',
-    myanmar: 'ရေ',
-    notes: 'နပုံးလိင် (Neuter)',
-    section: '1',
-    unit: '1'
-  }
-];
+const SAMPLE_DATA = [];
 
 let vocabulary = [];
 let showAll = false;
